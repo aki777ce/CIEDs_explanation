@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>定期検診・手帳 - りんくう総合医療センター</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            line-height: 1.8;
+            color: #333;
+            font-size: 18px;
+        }
+
+        header {
+            background-color: #2C5F8D;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 28px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin: 1rem 2rem;
+            color: #2C5F8D;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .section {
+            margin: 3rem 0;
+        }
+
+        .section h2 {
+            color: #2C5F8D;
+            font-size: 24px;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #2C5F8D;
+            padding-bottom: 0.5rem;
+        }
+
+        .highlight-box {
+            background-color: #FFF9E6;
+            border: 3px solid #FFA726;
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .highlight-box h3 {
+            color: #F57C00;
+            font-size: 22px;
+            margin-bottom: 1rem;
+        }
+
+        .info-card {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+            border-left: 4px solid #2C5F8D;
+        }
+
+        .info-card h4 {
+            color: #2C5F8D;
+            font-size: 20px;
+            margin-bottom: 0.8rem;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+            margin: 2rem 0;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0.5rem;
+            top: 0;
+            bottom: -2rem;
+            width: 2px;
+            background-color: #2C5F8D;
+        }
+
+        .timeline-item:last-child::before {
+            display: none;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 0;
+            top: 0.3rem;
+            width: 1.2rem;
+            height: 1.2rem;
+            background-color: #FFA726;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 2px #FFA726;
+        }
+
+        .timeline-content {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+
+        .timeline-content h4 {
+            color: #2C5F8D;
+            font-size: 20px;
+            margin-bottom: 0.5rem;
+        }
+
+        .notebook-image {
+            background-color: #E3F2FD;
+            padding: 3rem;
+            margin: 2rem 0;
+            text-align: center;
+            border-radius: 10px;
+            border: 2px dashed #2C5F8D;
+        }
+
+        .notebook-image h3 {
+            color: #2C5F8D;
+            margin-bottom: 1rem;
+        }
+
+        .checklist {
+            background-color: #E8F5E9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .checklist h4 {
+            color: #2E7D32;
+            font-size: 20px;
+            margin-bottom: 1rem;
+        }
+
+        .checklist ul {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .checklist li {
+            padding: 0.5rem 0;
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .checklist li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #4CAF50;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .tip-box {
+            background-color: #E3F2FD;
+            border-left: 5px solid #2196F3;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 5px;
+        }
+
+        .tip-box strong {
+            color: #1976D2;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background-color: white;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #2C5F8D;
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 2rem;
+            margin-top: 4rem;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 22px;
+            }
+
+            .timeline-item {
+                padding-left: 2rem;
+            }
+
+            body {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🏥 定期検診・ペースメーカ手帳</h1>
+    </header>
+
+    <a href="index.html" class="back-link">← トップページに戻る</a>
+
+    <div class="container">
+        <!-- 定期検診について -->
+        <div class="section">
+            <h2>定期検診について</h2>
+
+            <div class="highlight-box">
+                <h3>📅 なぜ定期検診が必要？</h3>
+                <p>ペースメーカは機械です。定期的に動作確認や設定調整、電池残量チェックをする必要があります。検診を受けることで、安全・快適にペースメーカを使い続けることができます。</p>
+            </div>
+
+            <h3 style="color: #2C5F8D; margin-top: 2rem;">検診のスケジュール</h3>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>退院後 2週間</h4>
+                        <p>初回検診。傷の状態とペースメーカの動作を確認します。</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>退院後 1ヶ月</h4>
+                        <p>傷の回復とペースメーカ設定の微調整を行います。</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>退院後 3ヶ月</h4>
+                        <p>日常生活への適応状況を確認します。</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>その後 6ヶ月〜1年ごと</h4>
+                        <p>定期的な動作確認と電池残量チェック。状態により間隔を調整します。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tip-box">
+                <strong>💡 ポイント：</strong> 電池が少なくなってきたら、検診間隔が短くなります。これは正常なことなのでご安心ください。
+            </div>
+        </div>
+
+        <!-- 検診で行うこと -->
+        <div class="section">
+            <h2>検診で行うこと</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>検査項目</th>
+                        <th>内容</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>ペースメーカチェック</strong></td>
+                        <td>専用機器（プログラマー）で動作状況、設定、電池残量を確認します</td>
+                    </tr>
+                    <tr>
+                        <td><strong>心電図</strong></td>
+                        <td>心臓のリズムとペースメーカの動作を確認します</td>
+                    </tr>
+                    <tr>
+                        <td><strong>問診</strong></td>
+                        <td>体調、症状、日常生活での困りごとなどをお聞きします</td>
+                    </tr>
+                    <tr>
+                        <td><strong>設定調整</strong></td>
+                        <td>必要に応じてペースメーカの設定を最適化します</td>
+                    </tr>
+                    <tr>
+                        <td><strong>傷の確認</strong></td>
+                        <td>植込み部位の状態を確認します（初回検診時）</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="info-card">
+                <h4>🕐 所要時間</h4>
+                <p>通常30分〜1時間程度です。待ち時間を除いた診察・検査時間です。</p>
+            </div>
+        </div>
+
+        <!-- ペースメーカ手帳 -->
+        <div class="section">
+            <h2>ペースメーカ手帳について</h2>
+
+            <div class="highlight-box">
+                <h3>📔 ペースメーカ手帳とは？</h3>
+                <p>ペースメーカを植え込んだすべての患者さんに交付される大切な手帳です。あなたのペースメーカの情報（機種、設定、検診履歴など）が記録されています。</p>
+            </div>
+
+            <div class="notebook-image">
+                <h3>【ペースメーカ手帳の見本画像】</h3>
+                <p style="color: #666;">実際の手帳画像をここに配置</p>
+            </div>
+
+            <h3 style="color: #2C5F8D; margin-top: 2rem;">手帳の重要性</h3>
+
+            <div class="info-card">
+                <h4>🚨 緊急時</h4>
+                <p>意識がなくなった時でも、医療者が手帳を見ればあなたのペースメーカ情報がわかり、適切な処置ができます。</p>
+            </div>
+
+            <div class="info-card">
+                <h4>🏥 他の医療機関受診時</h4>
+                <p>手術や検査を受ける際、ペースメーカの情報が必要です。手帳があればスムーズに対応できます。</p>
+            </div>
+
+            <div class="info-card">
+                <h4>✈️ 空港の保安検査</h4>
+                <p>金属探知機を通る際、手帳を提示すれば別の検査方法を案内してもらえます。</p>
+            </div>
+
+            <div class="checklist">
+                <h4>✓ 手帳の持ち歩きチェックリスト</h4>
+                <ul>
+                    <li>外出時は必ず携帯する</li>
+                    <li>財布やバッグなどいつも持ち歩くものと一緒に保管</li>
+                    <li>家族にも手帳の場所を伝えておく</li>
+                    <li>病院受診時は必ず提示する</li>
+                    <li>紛失した場合はすぐに当院に連絡する</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 遠隔モニタリング -->
+        <div class="section">
+            <h2>遠隔モニタリング（オプション）</h2>
+
+            <div class="info-card">
+                <h4>📡 遠隔モニタリングとは？</h4>
+                <p>自宅にいながら、ペースメーカの情報を病院に送信できるシステムです。定期検診の回数を減らせたり、異常を早期発見できたりします。</p>
+            </div>
+
+            <div class="info-card">
+                <h4>🏡 メリット</h4>
+                <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                    <li>通院回数を減らせる</li>
+                    <li>24時間365日、ペースメーカの状態を監視</li>
+                    <li>異常があれば早期に病院から連絡</li>
+                    <li>自宅で安心して過ごせる</li>
+                </ul>
+            </div>
+
+            <div class="tip-box">
+                <strong>💡 ご興味のある方へ：</strong> 遠隔モニタリングについては、外来で医師・看護師にお尋ねください。機種によっては対応していない場合もあります。
+            </div>
+        </div>
+
+        <!-- 連絡先 -->
+        <div class="section">
+            <h2>検診予約・お問い合わせ</h2>
+
+            <div class="info-card" style="border-left-color: #FFA726;">
+                <h4>📞 連絡先</h4>
+                <p style="font-size: 20px; margin-top: 1rem;">
+                    <strong>りんくう総合医療センター 循環器内科外来</strong><br>
+                    TEL: XXX-XXXX-XXXX<br>
+                    受付時間: 平日 9:00〜17:00
+                </p>
+                <p style="margin-top: 1rem; color: #666;">※ 次回の検診日は診察時にお伝えします。予約票を大切に保管してください。</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 りんくう総合医療センター. All rights reserved.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>よくある質問 - りんくう総合医療センター</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            line-height: 1.8;
+            color: #333;
+            font-size: 18px;
+        }
+
+        header {
+            background-color: #2C5F8D;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 28px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin: 1rem 2rem;
+            color: #2C5F8D;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .search-box {
+            margin: 2rem 0;
+            padding: 1rem;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 1rem;
+            font-size: 18px;
+            border: 2px solid #2C5F8D;
+            border-radius: 5px;
+        }
+
+        .category-section {
+            margin: 3rem 0;
+        }
+
+        .category-title {
+            background-color: #2C5F8D;
+            color: white;
+            padding: 1rem 1.5rem;
+            font-size: 22px;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+
+        .faq-item {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .faq-question {
+            color: #FFA726;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            cursor: pointer;
+        }
+
+        .faq-question::before {
+            content: "Q: ";
+            color: #FFA726;
+        }
+
+        .faq-answer {
+            color: #333;
+            font-size: 18px;
+            padding-left: 1rem;
+            border-left: 4px solid #E3F2FD;
+            line-height: 1.8;
+        }
+
+        .faq-answer::before {
+            content: "A: ";
+            color: #2C5F8D;
+            font-weight: bold;
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 2rem;
+            margin-top: 4rem;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 22px;
+            }
+
+            .faq-question {
+                font-size: 18px;
+            }
+
+            .faq-answer {
+                font-size: 16px;
+            }
+
+            body {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>❓ よくある質問</h1>
+    </header>
+
+    <a href="index.html" class="back-link">← トップページに戻る</a>
+
+    <div class="container">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="🔍 キーワードで検索（例：お風呂、携帯電話、飛行機）" onkeyup="searchFAQ()">
+        </div>
+
+        <!-- 術後すぐ -->
+        <div class="category-section">
+            <h2 class="category-title">術後すぐ（退院〜1ヶ月）</h2>
+
+            <div class="faq-item">
+                <div class="faq-question">お風呂はいつから入れますか？</div>
+                <div class="faq-answer">退院翌日から入浴可能です。傷口も石鹸で優しく洗ってください。貼ってあるテープは自然に剥がれますが、傷はもう塞がっています。</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">車の運転はいつからできますか？</div>
+                <div class="faq-answer">体調が安定していれば1週間後から可能です。念のため主治医に確認してください。</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">傷口はいつ治りますか？</div>
+                <div class="faq-answer">表面は2週間程度で治りますが、内部が完全に安定するまで2ヶ月程度かかります。</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">痛みはどのくらい続きますか？</div>
+                <div class="faq-answer">個人差がありますが、2-3週間で軽減することが多いです。強い痛みや腫れがある場合はご連絡ください。</div>
+            </div>
+        </div>
+
+        <!-- 日常生活 -->
+        <div class="category-section">
+            <h2 class="category-title">日常生活</h2>
+
+            <div class="faq-item">
+                <div class="faq-question">携帯電話は使えますか？</div>
+                <div class="faq-answer">問題なく使えます。ペースメーカから15cm以上離すことを推奨しますが、通話はどちらの耳でも構いません。胸ポケットに入れるのは避けてください。</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">パソコンは使えますか？</div>
+                <div class="faq-answer">全く問題ありません。普通に使えます。</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">電気毛布は使えますか？</div>
+                <div class="faq-answer">使えます。問題ありません。</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">磁気ネックレスは使えますか？</div>
+                <div class="faq-answer">胸元に近づけないようにしてください。手で持つのは問題ありません。</div>
+            </div>
+        </div>
+
+        <!-- 家電・機器 -->
+        <div class="category-section">
+            <h2 class="category-title">家電・機器</h2>
+
+            <div class="faq-item">
+                <div class="faq-question">電子レンジは使えますか？</div>
+                <div class="faq-answer">通常通り使えます。前で待っていても問題ありません。</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">IHクッキングヒーターは使えますか？</div>
+                <div class="faq-answer">使えますが、調理中に胸をIHに近づけすぎないようにしてください。普通に立って使う分には全く問題ありません。</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">電気シェーバーは使えますか？</div>
+                <div class="faq-answer">使えます。問題ありません。</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">ドライヤーは使えますか？</div>
+                <div class="faq-answer">使えます。問題ありません。</div>
+            </div>
+        </div>
+
+        <!-- 運動・旅行 -->
+        <div class="category-section">
+            <h2 class="category-title">運動・旅行</h2>
+
+            <div class="faq-item">
+                <div class="faq-question">散歩はいつからできますか？</div>
+                <div class="faq-answer">退院翌日から軽い散歩は可能です。無理のない範囲で徐々に増やしてください。</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">ゴルフはできますか？</div>
+                <div class="faq-answer">腕が十分動くようになる3ヶ月後以降、主治医の許可があれば可能です。</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">飛行機に乗れますか？</div>
+                <div class="faq-answer">乗れます。保安検査場でペースメーカ手帳を提示してください。金属探知機ゲートは通り抜けてOKですが、ハンディ型は避けてもらいましょう。</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">温泉に入れますか？</div>
+                <div class="faq-answer">入れます。問題ありません。</div>
+            </div>
+        </div>
+
+        <!-- 検診・手帳 -->
+        <div class="category-section">
+            <h2 class="category-title">検診・手帳</h2>
+
+            <div class="faq-item">
+                <div class="faq-question">ペースメーカ手帳はいつも持ち歩く必要がありますか？</div>
+                <div class="faq-answer">はい。必ず携帯してください。緊急時や他の医療機関を受診する際に必要です。</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">定期検診はどのくらいの頻度ですか？</div>
+                <div class="faq-answer">最初は退院後2週間、その後は状態により半年〜1年に1回程度です。</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">MRI検査は受けられますか？</div>
+                <div class="faq-answer">あなたのペースメーカはMRI対応型です。事前に循環器内科で確認し、MRI対応カードを提示すれば受けられます。</div>
+            </div>
+        </div>
+
+        <!-- その他 -->
+        <div class="category-section">
+            <h2 class="category-title">その他</h2>
+
+            <div class="faq-item">
+                <div class="faq-question">仕事復帰はいつからできますか？</div>
+                <div class="faq-answer">デスクワークなら1-2週間後、力仕事なら2-3ヶ月後が目安です。主治医と相談してください。</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">お酒は飲めますか？</div>
+                <div class="faq-answer">適量であれば問題ありません。主治医の指示に従ってください。</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">タバコは吸えますか？</div>
+                <div class="faq-answer">ペースメーカ自体には影響ありませんが、心臓のためには禁煙をお勧めします。</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 りんくう総合医療センター. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function searchFAQ() {
+            const input = document.getElementById('searchInput').value.toLowerCase();
+            const faqItems = document.getElementsByClassName('faq-item');
+
+            for (let i = 0; i < faqItems.length; i++) {
+                const question = faqItems[i].getElementsByClassName('faq-question')[0].textContent.toLowerCase();
+                const answer = faqItems[i].getElementsByClassName('faq-answer')[0].textContent.toLowerCase();
+
+                if (question.includes(input) || answer.includes(input)) {
+                    faqItems[i].style.display = 'block';
+                } else {
+                    faqItems[i].style.display = 'none';
+                }
+            }
+        }
+    </script>
+</body>
+</html>

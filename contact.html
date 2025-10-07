@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>お問い合わせ - りんくう総合医療センター</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            line-height: 1.8;
+            color: #333;
+            font-size: 18px;
+        }
+
+        header {
+            background-color: #2C5F8D;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 28px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin: 1rem 2rem;
+            color: #2C5F8D;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .contact-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .contact-card.emergency {
+            border-top: 5px solid #E85D4D;
+        }
+
+        .contact-card.general {
+            border-top: 5px solid #2C5F8D;
+        }
+
+        .contact-icon {
+            font-size: 48px;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card h3 {
+            color: #2C5F8D;
+            font-size: 22px;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card.emergency h3 {
+            color: #E85D4D;
+        }
+
+        .phone-number {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2C5F8D;
+            margin: 1rem 0;
+        }
+
+        .contact-card.emergency .phone-number {
+            color: #E85D4D;
+        }
+
+        .contact-time {
+            color: #666;
+            font-size: 16px;
+            margin-top: 1rem;
+        }
+
+        .section {
+            margin: 3rem 0;
+        }
+
+        .section h2 {
+            color: #2C5F8D;
+            font-size: 24px;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #2C5F8D;
+            padding-bottom: 0.5rem;
+        }
+
+        .info-box {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+            border-left: 4px solid #2C5F8D;
+        }
+
+        .info-box h4 {
+            color: #2C5F8D;
+            font-size: 20px;
+            margin-bottom: 0.8rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #2C5F8D;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Noto Sans JP', sans-serif;
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #2C5F8D;
+        }
+
+        .submit-button {
+            background-color: #2C5F8D;
+            color: white;
+            padding: 1rem 2rem;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .submit-button:hover {
+            background-color: #4A7BA7;
+        }
+
+        .note-box {
+            background-color: #FFF9E6;
+            border-left: 5px solid #FFA726;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 5px;
+        }
+
+        .note-box strong {
+            color: #F57C00;
+        }
+
+        .access-info {
+            background-color: #E8F5E9;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+
+        .access-info h3 {
+            color: #2E7D32;
+            font-size: 22px;
+            margin-bottom: 1rem;
+        }
+
+        .map-placeholder {
+            background-color: #E3F2FD;
+            padding: 3rem;
+            text-align: center;
+            border-radius: 8px;
+            margin: 2rem 0;
+            color: #1976D2;
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 2rem;
+            margin-top: 4rem;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 22px;
+            }
+
+            .phone-number {
+                font-size: 24px;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            body {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📩 お問い合わせ</h1>
+    </header>
+
+    <a href="index.html" class="back-link">← トップページに戻る</a>
+
+    <div class="container">
+        <!-- 連絡先カード -->
+        <div class="contact-grid">
+            <div class="contact-card emergency">
+                <div class="contact-icon">🚨</div>
+                <h3>緊急時</h3>
+                <p>夜間・休日・緊急の症状</p>
+                <div class="phone-number">XXX-XXXX-XXXX</div>
+                <div class="contact-time">救急外来<br>24時間対応</div>
+            </div>
+
+            <div class="contact-card general">
+                <div class="contact-icon">📞</div>
+                <h3>一般外来</h3>
+                <p>検診予約・相談</p>
+                <div class="phone-number">XXX-XXXX-XXXX</div>
+                <div class="contact-time">循環器内科外来<br>平日 9:00〜17:00</div>
+            </div>
+        </div>
+
+        <!-- お問い合わせ前に -->
+        <div class="section">
+            <h2>お問い合わせ前に</h2>
+
+            <div class="info-box">
+                <h4>📚 よくある質問をご確認ください</h4>
+                <p>多くの疑問は「<a href="faq.html" style="color: #2C5F8D; font-weight: bold;">よくある質問</a>」で解決できます。お電話の前にぜひご確認ください。</p>
+            </div>
+
+            <div class="info-box">
+                <h4>🆘 緊急性の高い症状</h4>
+                <p>激しいめまい・失神、激しい動悸・息切れ、胸の痛み、植込み部位の腫れ・発赤などがある場合は、すぐにお電話ください。詳しくは「<a href="emergency.html" style="color: #2C5F8D; font-weight: bold;">困った時はこちら</a>」をご覧ください。</p>
+            </div>
+        </div>
+
+        <!-- お問い合わせフォーム -->
+        <div class="section">
+            <h2>お問い合わせフォーム</h2>
+
+            <p style="margin-bottom: 1.5rem;">お電話以外にも、下記フォームからお問い合わせいただけます。2営業日以内に回答いたします。</p>
+
+            <form>
+                <div class="form-group">
+                    <label for="name">お名前 <span style="color: #E85D4D;">*</span></label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="patient-id">診察券番号（お持ちの方）</label>
+                    <input type="text" id="patient-id" name="patient-id">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">電話番号 <span style="color: #E85D4D;">*</span></label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">メールアドレス</label>
+                    <input type="email" id="email" name="email">
+                </div>
+
+                <div class="form-group">
+                    <label for="category">お問い合わせ種別 <span style="color: #E85D4D;">*</span></label>
+                    <select id="category" name="category" required>
+                        <option value="">選択してください</option>
+                        <option value="appointment">検診予約について</option>
+                        <option value="symptom">症状について</option>
+                        <option value="daily-life">日常生活について</option>
+                        <option value="travel">旅行について</option>
+                        <option value="device">機器について</option>
+                        <option value="other">その他</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">お問い合わせ内容 <span style="color: #E85D4D;">*</span></label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+
+                <div class="note-box">
+                    <strong>⚠️ ご注意：</strong>
+                    <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                        <li>緊急の症状がある場合は、フォームではなく必ずお電話ください</li>
+                        <li>回答まで2営業日程度かかります</li>
+                        <li>個人情報は適切に管理し、本件対応以外には使用しません</li>
+                    </ul>
+                </div>
+
+                <button type="submit" class="submit-button">送信する</button>
+            </form>
+        </div>
+
+        <!-- アクセス情報 -->
+        <div class="section">
+            <h2>アクセス</h2>
+
+            <div class="access-info">
+                <h3>🏥 りんくう総合医療センター</h3>
+                <p style="margin-top: 1rem;">
+                    <strong>住所：</strong> 〒XXX-XXXX 大阪府泉佐野市りんくう往来北X-X<br>
+                    <strong>アクセス：</strong> JR・南海「りんくうタウン駅」より徒歩5分<br>
+                    <strong>駐車場：</strong> あり（有料）
+                </p>
+            </div>
+
+            <div class="map-placeholder">
+                【Googleマップ埋め込みエリア】<br>
+                実際の地図をここに配置
+            </div>
+
+            <div class="info-box">
+                <h4>🚗 お車でお越しの方</h4>
+                <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                    <li>関西国際空港から約10分</li>
+                    <li>大阪市内から約40分（阪神高速・関西空港自動車道経由）</li>
+                    <li>駐車場は有料です（30分200円）</li>
+                </ul>
+            </div>
+
+            <div class="info-box">
+                <h4>🚃 公共交通機関でお越しの方</h4>
+                <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                    <li>JR関西空港線・南海空港線「りんくうタウン駅」下車 徒歩5分</li>
+                    <li>大阪駅から約50分、難波駅から約35分</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 診療時間 -->
+        <div class="section">
+            <h2>外来受付時間</h2>
+
+            <div class="info-box">
+                <h4>📅 循環器内科</h4>
+                <p style="margin-top: 1rem;">
+                    <strong>平日：</strong> 9:00〜12:00 / 14:00〜17:00<br>
+                    <strong>土曜：</strong> 9:00〜12:00<br>
+                    <strong>休診日：</strong> 日曜・祝日・年末年始
+                </p>
+                <p style="margin-top: 1rem; color: #666; font-size: 16px;">
+                    ※ 検診は予約制です<br>
+                    ※ 担当医のスケジュールにより変更になる場合があります
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 りんくう総合医療センター. All rights reserved.</p>
+    </footer>
+</body>
+</html>

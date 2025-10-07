@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>解説動画 - りんくう総合医療センター</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            line-height: 1.8;
+            color: #333;
+            font-size: 18px;
+        }
+
+        header {
+            background-color: #2C5F8D;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 28px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin: 1rem 2rem;
+            color: #2C5F8D;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .intro-box {
+            background-color: #E3F2FD;
+            border-left: 5px solid #2C5F8D;
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: 5px;
+        }
+
+        .category-section {
+            margin: 3rem 0;
+        }
+
+        .category-section h2 {
+            color: #2C5F8D;
+            font-size: 24px;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #2C5F8D;
+            padding-bottom: 0.5rem;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .video-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+        }
+
+        .video-thumbnail {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #2C5F8D 0%, #4A7BA7 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 48px;
+            position: relative;
+        }
+
+        .video-thumbnail::after {
+            content: '▶';
+            position: absolute;
+            font-size: 64px;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .video-info {
+            padding: 1.5rem;
+        }
+
+        .video-info h3 {
+            color: #2C5F8D;
+            font-size: 20px;
+            margin-bottom: 0.5rem;
+        }
+
+        .video-info p {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 1rem;
+        }
+
+        .video-duration {
+            display: inline-block;
+            background-color: #FFA726;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .tag {
+            display: inline-block;
+            background-color: #E8F5E9;
+            color: #2E7D32;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-right: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .coming-soon {
+            background-color: #FFF3E0;
+            border-left: 5px solid #FFA726;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 5px;
+        }
+
+        .coming-soon h3 {
+            color: #F57C00;
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 2rem;
+            margin-top: 4rem;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 22px;
+            }
+
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+
+            body {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🎥 解説動画</h1>
+    </header>
+
+    <a href="index.html" class="back-link">← トップページに戻る</a>
+
+    <div class="container">
+        <!-- イントロ -->
+        <div class="intro-box">
+            <p>ペースメーカについて、わかりやすく動画で解説します。文章を読むのが苦手な方、視覚的に理解したい方におすすめです。</p>
+        </div>
+
+        <!-- 基礎知識 -->
+        <div class="category-section">
+            <h2>基礎知識</h2>
+
+            <div class="video-grid">
+                <div class="video-card">
+                    <div class="video-thumbnail">🫀</div>
+                    <div class="video-info">
+                        <h3>ペースメーカってなに？</h3>
+                        <p>ペースメーカの基本的な仕組みと役割について、イラストを使ってわかりやすく説明します。</p>
+                        <span class="video-duration">⏱ 5分</span>
+                        <div>
+                            <span class="tag">初心者向け</span>
+                            <span class="tag">必見</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumbnail">⚡</div>
+                    <div class="video-info">
+                        <h3>どんな時に働くの？</h3>
+                        <p>ペースメーカがどういう時に電気信号を送るのか、心臓の動きと合わせて解説します。</p>
+                        <span class="video-duration">⏱ 4分</span>
+                        <div>
+                            <span class="tag">基本</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumbnail">🔋</div>
+                    <div class="video-info">
+                        <h3>電池の寿命と交換について</h3>
+                        <p>電池がどれくらい持つのか、交換はどうするのかについて説明します。</p>
+                        <span class="video-duration">⏱ 3分</span>
+                        <div>
+                            <span class="tag">基本</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 日常生活 -->
+        <div class="category-section">
+            <h2>日常生活</h2>
+
+            <div class="video-grid">
+                <div class="video-card">
+                    <div class="video-thumbnail">🏠</div>
+                    <div class="video-info">
+                        <h3>できること・できないこと</h3>
+                        <p>日常生活で気をつけることを、実際の生活場面を例に解説します。</p>
+                        <span class="video-duration">⏱ 6分</span>
+                        <div>
+                            <span class="tag">必見</span>
+                            <span class="tag">実生活</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumbnail">📱</div>
+                    <div class="video-info">
+                        <h3>家電製品の使い方</h3>
+                        <p>携帯電話、電子レンジ、IHクッキングヒーターなど、家電との付き合い方を説明します。</p>
+                        <span class="video-duration">⏱ 5分</span>
+                        <div>
+                            <span class="tag">実生活</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumbnail">🏃</div>
+                    <div class="video-info">
+                        <h3>運動・スポーツとの付き合い方</h3>
+                        <p>散歩、ジョギング、ゴルフなど、運動を再開する際の注意点を解説します。</p>
+                        <span class="video-duration">⏱ 4分</span>
+                        <div>
+                            <span class="tag">運動</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumbnail">✈️</div>
+                    <div class="video-info">
+                        <h3>旅行を楽しむために</h3>
+                        <p>飛行機、空港の保安検査、温泉など、旅行時の注意点を説明します。</p>
+                        <span class="video-duration">⏱ 5分</span>
+                        <div>
+                            <span class="tag">旅行</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 定期検診 -->
+        <div class="category-section">
+            <h2>定期検診</h2>
+
+            <div class="video-grid">
+                <div class="video-card">
+                    <div class="video-thumbnail">🏥</div>
+                    <div class="video-info">
+                        <h3>定期検診ってなにするの？</h3>
+                        <p>定期検診の流れと、実際にどんな検査をするのかを紹介します。</p>
+                        <span class="video-duration">⏱ 4分</span>
+                        <div>
+                            <span class="tag">必見</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumbnail">📔</div>
+                    <div class="video-info">
+                        <h3>ペースメーカ手帳の使い方</h3>
+                        <p>手帳の見方と、どんな時に提示するのかを解説します。</p>
+                        <span class="video-duration">⏱ 3分</span>
+                        <div>
+                            <span class="tag">必見</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumbnail">📡</div>
+                    <div class="video-info">
+                        <h3>遠隔モニタリングとは？</h3>
+                        <p>自宅からペースメーカの情報を送れる、遠隔モニタリングシステムを紹介します。</p>
+                        <span class="video-duration">⏱ 4分</span>
+                        <div>
+                            <span class="tag">便利</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 患者さんの声 -->
+        <div class="category-section">
+            <h2>患者さんの声</h2>
+
+            <div class="video-grid">
+                <div class="video-card">
+                    <div class="video-thumbnail">👨</div>
+                    <div class="video-info">
+                        <h3>ペースメーカと共に10年【Aさん】</h3>
+                        <p>ペースメーカを10年使っている患者さんの体験談。日常生活や旅行の様子を語っていただきました。</p>
+                        <span class="video-duration">⏱ 8分</span>
+                        <div>
+                            <span class="tag">体験談</span>
+                            <span class="tag">励まし</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumbnail">👵</div>
+                    <div class="video-info">
+                        <h3>不安から安心へ【Bさん】</h3>
+                        <p>植込み前は不安だった患者さんが、術後どのように感じているかを語っていただきました。</p>
+                        <span class="video-duration">⏱ 6分</span>
+                        <div>
+                            <span class="tag">体験談</span>
+                            <span class="tag">励まし</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumbnail">🏃</div>
+                    <div class="video-info">
+                        <h3>スポーツ復帰のリアル【Cさん】</h3>
+                        <p>ゴルフが趣味の患者さんが、どのようにスポーツ復帰したかを紹介します。</p>
+                        <span class="video-duration">⏱ 5分</span>
+                        <div>
+                            <span class="tag">体験談</span>
+                            <span class="tag">運動</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 準備中 -->
+        <div class="coming-soon">
+            <h3>📹 続々追加予定！</h3>
+            <p>今後も患者さんに役立つ動画を追加していきます。リクエストがあれば、<a href="contact.html" style="color: #F57C00; font-weight: bold;">お問い合わせ</a>からお知らせください。</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 りんくう総合医療センター. All rights reserved.</p>
+    </footer>
+</body>
+</html>

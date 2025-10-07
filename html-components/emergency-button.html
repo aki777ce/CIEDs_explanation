@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>緊急連絡ボタン</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+            padding: 20px;
+            background: transparent;
+        }
+
+        .emergency-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .emergency-button {
+            display: block;
+            width: 100%;
+            padding: 30px;
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(231, 76, 60, 0.3);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+
+        .emergency-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(231, 76, 60, 0.4);
+        }
+
+        .emergency-button:active {
+            transform: translateY(-1px);
+        }
+
+        .button-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .button-title {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .button-subtitle {
+            font-size: 18px;
+            opacity: 0.95;
+        }
+
+        .info-button {
+            display: block;
+            width: 100%;
+            padding: 25px;
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 15px;
+            box-shadow: 0 6px 15px rgba(52, 152, 219, 0.3);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+
+        .info-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(52, 152, 219, 0.4);
+        }
+
+        .info-button .button-title {
+            font-size: 24px;
+        }
+
+        .contact-info {
+            background: #f8f9fa;
+            border-left: 5px solid #e74c3c;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+
+        .contact-info h3 {
+            color: #e74c3c;
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .contact-item {
+            margin-bottom: 15px;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .contact-item strong {
+            display: block;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .phone-number {
+            font-size: 24px;
+            color: #2c3e50;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 600px) {
+            .button-title {
+                font-size: 24px;
+            }
+
+            .button-subtitle {
+                font-size: 16px;
+            }
+
+            .phone-number {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="emergency-container">
+        <!-- 緊急連絡ボタン -->
+        <a href="tel:0000000000" class="emergency-button">
+            <div class="button-icon">🚨</div>
+            <div class="button-title">緊急時はこちら</div>
+            <div class="button-subtitle">すぐにお電話ください</div>
+        </a>
+
+        <!-- よくある質問ボタン -->
+        <a href="#" onclick="return false;" class="info-button">
+            <div class="button-icon" style="font-size: 36px;">❓</div>
+            <div class="button-title">よくある質問</div>
+            <div class="button-subtitle">お困りのことを探す</div>
+        </a>
+
+        <!-- 連絡先情報 -->
+        <div class="contact-info">
+            <h3>📞 連絡先一覧</h3>
+
+            <div class="contact-item">
+                <strong>平日（月〜金）9:00-17:00</strong>
+                循環器内科外来<br>
+                <span class="phone-number">000-0000-0000</span>
+            </div>
+
+            <div class="contact-item">
+                <strong>夜間・休日・緊急時</strong>
+                救急外来<br>
+                <span class="phone-number">000-0000-0000</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

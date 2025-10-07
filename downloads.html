@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ダウンロード資料 - りんくう総合医療センター</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            line-height: 1.8;
+            color: #333;
+            font-size: 18px;
+        }
+
+        header {
+            background-color: #2C5F8D;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 28px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin: 1rem 2rem;
+            color: #2C5F8D;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .intro-box {
+            background-color: #E3F2FD;
+            border-left: 5px solid #2C5F8D;
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: 5px;
+        }
+
+        .category-section {
+            margin: 3rem 0;
+        }
+
+        .category-section h2 {
+            color: #2C5F8D;
+            font-size: 24px;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #2C5F8D;
+            padding-bottom: 0.5rem;
+        }
+
+        .download-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .download-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            padding: 2rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .download-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+        }
+
+        .download-icon {
+            font-size: 48px;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .download-card h3 {
+            color: #2C5F8D;
+            font-size: 20px;
+            margin-bottom: 0.8rem;
+        }
+
+        .download-card p {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 1rem;
+        }
+
+        .download-button {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            background-color: #2C5F8D;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .download-button:hover {
+            background-color: #4A7BA7;
+        }
+
+        .file-info {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.8rem;
+            font-size: 14px;
+            color: #999;
+        }
+
+        .tag {
+            display: inline-block;
+            background-color: #E8F5E9;
+            color: #2E7D32;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .tag.important {
+            background-color: #FFEBEE;
+            color: #C62828;
+        }
+
+        .tip-box {
+            background-color: #FFF3E0;
+            border-left: 5px solid #FFA726;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 5px;
+        }
+
+        .tip-box strong {
+            color: #F57C00;
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 2rem;
+            margin-top: 4rem;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 22px;
+            }
+
+            .download-grid {
+                grid-template-columns: 1fr;
+            }
+
+            body {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📥 ダウンロード資料</h1>
+    </header>
+
+    <a href="index.html" class="back-link">← トップページに戻る</a>
+
+    <div class="container">
+        <!-- イントロ -->
+        <div class="intro-box">
+            <p>ペースメーカについての資料をダウンロードできます。印刷してご家族と共有したり、外出時に持ち歩いたりしてご活用ください。</p>
+        </div>
+
+        <!-- 基本ガイド -->
+        <div class="category-section">
+            <h2>基本ガイド</h2>
+
+            <div class="download-grid">
+                <div class="download-card">
+                    <div class="download-icon">📘</div>
+                    <h3>ペースメーカ患者さんガイドブック</h3>
+                    <p>ペースメーカの基本から日常生活まで、すべてをまとめた総合ガイドです。</p>
+                    <div>
+                        <span class="tag important">必読</span>
+                        <span class="tag">完全版</span>
+                    </div>
+                    <a href="#" class="download-button">📥 PDFダウンロード</a>
+                    <div class="file-info">
+                        <span>PDF</span>
+                        <span>5.2 MB</span>
+                        <span>32ページ</span>
+                    </div>
+                </div>
+
+                <div class="download-card">
+                    <div class="download-icon">📄</div>
+                    <h3>クイックガイド（簡易版）</h3>
+                    <p>要点だけをまとめた1枚の早見表。冷蔵庫などに貼って活用できます。</p>
+                    <div>
+                        <span class="tag">コンパクト</span>
+                    </div>
+                    <a href="#" class="download-button">📥 PDFダウンロード</a>
+                    <div class="file-info">
+                        <span>PDF</span>
+                        <span>0.3 MB</span>
+                        <span>1ページ</span>
+                    </div>
+                </div>
+
+                <div class="download-card">
+                    <div class="download-icon">📖</div>
+                    <h3>ペースメーカQ&A集</h3>
+                    <p>よくある質問をまとめた資料。気になることを素早く確認できます。</p>
+                    <div>
+                        <span class="tag">FAQ</span>
+                    </div>
+                    <a href="#" class="download-button">📥 PDFダウンロード</a>
+                    <div class="file-info">
+                        <span>PDF</span>
+                        <span>1.8 MB</span>
+                        <span>12ページ</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 日常生活 -->
+        <div class="category-section">
+            <h2>日常生活</h2>
+
+            <div class="download-grid">
+                <div class="download-card">
+                    <div class="download-icon">📱</div>
+                    <h3>家電製品チェックリスト</h3>
+                    <p>使える家電、注意が必要な家電を一覧にまとめました。</p>
+                    <div>
+                        <span class="tag">実用</span>
+                    </div>
+                    <a href="#" class="download-button">📥 PDFダウンロード</a>
+                    <div class="file-info">
+                        <span>PDF</span>
+                        <span>0.5 MB</span>
+                        <span>2ページ</span>
+                    </div>
+                </div>
+
+                <div class="download-card">
+                    <div class="download-icon">🏃</div>
+                    <h3>運動・スポーツガイド</h3>
+                    <p>術後の運動再開スケジュールと、各スポーツの注意点をまとめました。</p>
+                    <div>
+                        <span class="tag">運動</span>
+                    </div>
+                    <a href="#" class="download-button">📥 PDFダウンロード</a>
+                    <div class="file-info">
+                        <span>PDF</span>
+                        <span>1.2 MB</span>
+                        <span>6ページ</span>
+                    </div>
+                </div>
+
+                <div class="download-card">
+                    <div class="download-icon">✈️</div>
+                    <h3>旅行の手引き</h3>
+                    <p>飛行機、海外旅行、温泉など、旅行時の注意点と持ち物リストです。</p>
+                    <div>
+                        <span class="tag">旅行</span>
+                    </div>
+                    <a href="#" class="download-button">📥 PDFダウンロード</a>
+                    <div class="file-info">
+                        <span>PDF</span>
+                        <span>0.8 MB</span>
+                        <span>4ページ</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 緊急・トラブル -->
+        <div class="category-section">
+            <h2>緊急・トラブル時</h2>
+
+            <div class="download-grid">
+                <div class="download-card">
+                    <div class="download-icon">🚨</div>
+                    <h3>緊急連絡カード</h3>
+                    <p>緊急時の連絡先を記入できるカード。財布に入れて携帯できます。</p>
+                    <div>
+                        <span class="tag important">重要</span>
+                    </div>
+                    <a href="#" class="download-button">📥 PDFダウンロード</a>
+                    <div class="file-info">
+                        <span>PDF</span>
+                        <span>0.2 MB</span>
+                        <span>1ページ</span>
+                    </div>
+                </div>
+
+                <div class="download-card">
+                    <div class="download-icon">⚠️</div>
+                    <h3>こんな時はすぐ連絡</h3>
+                    <p>すぐに病院に連絡すべき症状をまとめたチェックリストです。</p>
+                    <div>
+                        <span class="tag important">重要</span>
+                    </div>
+                    <a href="#" class="download-button">📥 PDFダウンロード</a>
+                    <div class="file-info">
+                        <span>PDF</span>
+                        <span>0.4 MB</span>
+                        <span>2ページ</span>
+                    </div>
+                </div>
+
+                <div class="download-card">
+                    <div class="download-icon">📞</div>
+                    <h3>トラブルシューティングガイド</h3>
+                    <p>よくあるトラブルと対処法をまとめました。</p>
+                    <div>
+                        <span class="tag">実用</span>
+                    </div>
+                    <a href="#" class="download-button">📥 PDFダウンロード</a>
+                    <div class="file-info">
+                        <span>PDF</span>
+                        <span>0.6 MB</span>
+                        <span>3ページ</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 記録用 -->
+        <div class="category-section">
+            <h2>記録用</h2>
+
+            <div class="download-grid">
+                <div class="download-card">
+                    <div class="download-icon">📊</div>
+                    <h3>体調記録シート</h3>
+                    <p>日々の体調や症状を記録できるシートです。検診時に役立ちます。</p>
+                    <div>
+                        <span class="tag">記録</span>
+                    </div>
+                    <a href="#" class="download-button">📥 PDFダウンロード</a>
+                    <div class="file-info">
+                        <span>PDF</span>
+                        <span>0.3 MB</span>
+                        <span>1ページ</span>
+                    </div>
+                </div>
+
+                <div class="download-card">
+                    <div class="download-icon">💊</div>
+                    <h3>服薬記録表</h3>
+                    <p>お薬の飲み忘れ防止に。毎日の服薬を記録できます。</p>
+                    <div>
+                        <span class="tag">記録</span>
+                    </div>
+                    <a href="#" class="download-button">📥 PDFダウンロード</a>
+                    <div class="file-info">
+                        <span>PDF</span>
+                        <span>0.2 MB</span>
+                        <span>1ページ</span>
+                    </div>
+                </div>
+
+                <div class="download-card">
+                    <div class="download-icon">📅</div>
+                    <h3>検診スケジュール表</h3>
+                    <p>次回の検診日を忘れないための予定表です。</p>
+                    <div>
+                        <span class="tag">記録</span>
+                    </div>
+                    <a href="#" class="download-button">📥 PDFダウンロード</a>
+                    <div class="file-info">
+                        <span>PDF</span>
+                        <span>0.2 MB</span>
+                        <span>1ページ</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 家族向け -->
+        <div class="category-section">
+            <h2>ご家族向け</h2>
+
+            <div class="download-grid">
+                <div class="download-card">
+                    <div class="download-icon">👨‍👩‍👧‍👦</div>
+                    <h3>家族のためのペースメーカガイド</h3>
+                    <p>ご家族が知っておくべきこと、サポートのポイントをまとめました。</p>
+                    <div>
+                        <span class="tag">家族向け</span>
+                    </div>
+                    <a href="#" class="download-button">📥 PDFダウンロード</a>
+                    <div class="file-info">
+                        <span>PDF</span>
+                        <span>2.0 MB</span>
+                        <span>10ページ</span>
+                    </div>
+                </div>
+
+                <div class="download-card">
+                    <div class="download-icon">🆘</div>
+                    <h3>緊急時の対応マニュアル</h3>
+                    <p>ご家族向けの緊急時対応手順です。万が一の時のために。</p>
+                    <div>
+                        <span class="tag important">重要</span>
+                        <span class="tag">家族向け</span>
+                    </div>
+                    <a href="#" class="download-button">📥 PDFダウンロード</a>
+                    <div class="file-info">
+                        <span>PDF</span>
+                        <span>0.7 MB</span>
+                        <span>4ページ</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 注意事項 -->
+        <div class="tip-box">
+            <strong>📌 ご利用にあたって：</strong>
+            <ul style="margin-left: 1.5rem; margin-top: 0.8rem;">
+                <li>資料は個人的な利用に限り、自由にダウンロード・印刷していただけます</li>
+                <li>医療情報は日々更新されます。定期的に最新版をご確認ください</li>
+                <li>不明点があれば、遠慮なく外来でお尋ねください</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 りんくう総合医療センター. All rights reserved.</p>
+    </footer>
+</body>
+</html>

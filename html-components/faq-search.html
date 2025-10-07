@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ検索機能</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+            padding: 20px;
+            background: transparent;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 20px 60px 20px 20px;
+            font-size: 20px;
+            border: 3px solid #3498db;
+            border-radius: 10px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .search-input:focus {
+            border-color: #2980b9;
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 28px;
+            color: #3498db;
+        }
+
+        .category-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .category-tab {
+            padding: 12px 20px;
+            background: #ecf0f1;
+            border: none;
+            border-radius: 25px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .category-tab:hover {
+            background: #bdc3c7;
+        }
+
+        .category-tab.active {
+            background: #3498db;
+            color: white;
+        }
+
+        .faq-item {
+            background: white;
+            border: 2px solid #ecf0f1;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .faq-item:hover {
+            border-color: #3498db;
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.2);
+        }
+
+        .faq-question {
+            padding: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #2c3e50;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-question::after {
+            content: '▼';
+            font-size: 16px;
+            transition: transform 0.3s;
+        }
+
+        .faq-question.active::after {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s, padding 0.3s;
+        }
+
+        .faq-answer.show {
+            padding: 0 20px 20px;
+            max-height: 500px;
+        }
+
+        .faq-answer p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #34495e;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            font-size: 20px;
+            color: #7f8c8d;
+            display: none;
+        }
+
+        .category-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #e8f4f8;
+            color: #2980b9;
+            border-radius: 15px;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        @media (max-width: 600px) {
+            .search-input {
+                font-size: 18px;
+                padding: 15px 50px 15px 15px;
+            }
+
+            .category-tab {
+                font-size: 16px;
+                padding: 10px 16px;
+            }
+
+            .faq-question {
+                font-size: 18px;
+                padding: 15px;
+            }
+
+            .faq-answer p {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="faq-container">
+        <!-- 検索ボックス -->
+        <div class="search-box">
+            <input type="text" id="searchInput" class="search-input" placeholder="キーワードで検索（例：お風呂、携帯電話、飛行機）">
+            <span class="search-icon">🔍</span>
+        </div>
+
+        <!-- カテゴリタブ -->
+        <div class="category-tabs">
+            <button class="category-tab active" data-category="all">すべて</button>
+            <button class="category-tab" data-category="術後">術後すぐ</button>
+            <button class="category-tab" data-category="日常">日常生活</button>
+            <button class="category-tab" data-category="家電">家電・機器</button>
+            <button class="category-tab" data-category="運動">運動・旅行</button>
+            <button class="category-tab" data-category="検診">検診・手帳</button>
+        </div>
+
+        <!-- FAQ一覧 -->
+        <div id="faqList">
+            <!-- 術後すぐ -->
+            <div class="faq-item" data-category="術後" data-keywords="お風呂 入浴 シャワー 傷">
+                <div class="faq-question">
+                    <div>
+                        <span class="category-badge">術後すぐ</span><br>
+                        Q. お風呂はいつから入れますか？
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <p>退院翌日から入浴可能です。傷口も石鹸で優しく洗ってください。貼ってあるテープは自然に剥がれますが、傷はもう塞がっています。</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="術後" data-keywords="車 運転 免許">
+                <div class="faq-question">
+                    <div>
+                        <span class="category-badge">術後すぐ</span><br>
+                        Q. 車の運転はいつからできますか？
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <p>体調が安定していれば1週間後から可能です。念のため主治医に確認してください。長距離運転は無理のない範囲で行ってください。</p>
+                </div>
+            </div>
+
+            <!-- 日常生活 -->
+            <div class="faq-item" data-category="日常" data-keywords="携帯電話 スマホ スマートフォン 電話">
+                <div class="faq-question">
+                    <div>
+                        <span class="category-badge">日常生活</span><br>
+                        Q. 携帯電話は使えますか？
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <p>問題なく使えます。ペースメーカから15cm以上離すことを推奨しますが、通話はどちらの耳でも構いません。胸ポケットに入れるのは避けてください。</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="日常" data-keywords="パソコン PC タブレット">
+                <div class="faq-question">
+                    <div>
+                        <span class="category-badge">日常生活</span><br>
+                        Q. パソコンは使えますか？
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <p>全く問題ありません。普通に使えます。ノートパソコンもデスクトップも問題ありません。</p>
+                </div>
+            </div>
+
+            <!-- 家電・機器 -->
+            <div class="faq-item" data-category="家電" data-keywords="電子レンジ レンジ">
+                <div class="faq-question">
+                    <div>
+                        <span class="category-badge">家電・機器</span><br>
+                        Q. 電子レンジは使えますか？
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <p>通常通り使えます。前で待っていても問題ありません。</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="家電" data-keywords="IH クッキングヒーター 調理">
+                <div class="faq-question">
+                    <div>
+                        <span class="category-badge">家電・機器</span><br>
+                        Q. IHクッキングヒーターは使えますか？
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <p>使えますが、調理中に胸をIHに近づけすぎないようにしてください。普通に立って使う分には全く問題ありません。</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="家電" data-keywords="低周波 治療器 マッサージ 電気">
+                <div class="faq-question">
+                    <div>
+                        <span class="category-badge">家電・機器</span><br>
+                        Q. 低周波治療器は使えますか？
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <p><strong style="color: #e74c3c;">使用できません。</strong>ペースメーカに影響を与える可能性があるため、肩こりなどに使うシールを貼って電気を流すタイプの低周波治療器は使わないでください。</p>
+                </div>
+            </div>
+
+            <!-- 運動・旅行 -->
+            <div class="faq-item" data-category="運動" data-keywords="散歩 ウォーキング 歩く">
+                <div class="faq-question">
+                    <div>
+                        <span class="category-badge">運動・旅行</span><br>
+                        Q. 散歩はいつからできますか？
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <p>退院翌日から軽い散歩は可能です。無理のない範囲で徐々に距離を増やしてください。</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="運動" data-keywords="飛行機 空港 旅行 海外">
+                <div class="faq-question">
+                    <div>
+                        <span class="category-badge">運動・旅行</span><br>
+                        Q. 飛行機に乗れますか？
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <p>乗れます。保安検査場でペースメーカ手帳を提示してください。金属探知機ゲートは通り抜けてOKですが、ハンディ型金属探知機は避けてもらいましょう。</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="運動" data-keywords="温泉 サウナ 入浴">
+                <div class="faq-question">
+                    <div>
+                        <span class="category-badge">運動・旅行</span><br>
+                        Q. 温泉に入れますか？
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <p>入れます。問題ありません。ただし、サウナは体調と相談して無理のない範囲で。</p>
+                </div>
+            </div>
+
+            <!-- 検診・手帳 -->
+            <div class="faq-item" data-category="検診" data-keywords="ペースメーカ手帳 手帳 携帯">
+                <div class="faq-question">
+                    <div>
+                        <span class="category-badge">検診・手帳</span><br>
+                        Q. ペースメーカ手帳はいつも持ち歩く必要がありますか？
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <p>はい。必ず携帯してください。緊急時や他の医療機関を受診する際に必要です。お財布と一緒に保管するのがおすすめです。</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="検診" data-keywords="定期検診 検診 チェック 頻度">
+                <div class="faq-question">
+                    <div>
+                        <span class="category-badge">検診・手帳</span><br>
+                        Q. 定期検診はどのくらいの頻度ですか？
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <p>最初は退院後2週間、その後は状態により半年〜1年に1回程度です。ペースメーカ手帳を必ず持参してください。</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="検診" data-keywords="MRI 検査 画像">
+                <div class="faq-question">
+                    <div>
+                        <span class="category-badge">検診・手帳</span><br>
+                        Q. MRI検査は受けられますか？
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <p>あなたのペースメーカはMRI対応型です。事前に循環器内科で確認し、MRI対応カードを提示すれば受けられます。</p>
+                </div>
+            </div>
+
+            <!-- 追加FAQ（20個） -->
+            <div class="faq-item" data-category="運動" data-keywords="ゴルフ スポーツ 腕">
+                <div class="faq-question">
+                    <div>
+                        <span class="category-badge">運動・旅行</span><br>
+                        Q. ゴルフはできますか？
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <p>可能です。ただし、植込み側の腕を大きく振り上げる動作は術後3ヶ月程度は控えめにしてください。その後は通常通り楽しめます。</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="運動" data-keywords="水泳 プール 運動">
+                <div class="faq-question">
+                    <div>
+                        <span class="category-badge">運動・旅行</span><br>
+                        Q. 水泳はできますか？
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <p>傷が完全に治癒すれば問題ありません。通常術後1ヶ月程度で可能になります。主治医に確認してから始めてください。</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="日常" data-keywords="歯科 治療 歯医者">
+                <div class="faq-question">
+                    <div>
+                        <span class="category-badge">日常生活</span><br>
+                        Q. 歯科治療は受けられますか？
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <p>受けられます。ただし、電気メスや超音波スケーラーを使用する場合は、事前にペースメーカ装着を伝えてください。抗菌薬の予防投与が必要な場合があります。</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="日常" data-keywords="自転車 バイク 運動">
+                <div class="faq-question">
+                    <div>
+                        <span class="category-badge">日常生活</span><br>
+                        Q. 自転車には乗れますか？
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <p>体調が安定していれば可能です。転倒に注意し、最初は短距離から始めてください。</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="術後" data-keywords="痛み 腫れ 違和感">
+                <div class="faq-question">
+                    <div>
+                        <span class="category-badge">術後すぐ</span><br>
+                        Q. 植込み部位の違和感はいつまで続きますか？
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <p>個人差がありますが、通常2〜3ヶ月で慣れてきます。軽い違和感は正常ですが、強い痛みや腫れがある場合は受診してください。</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="日常" data-keywords="お酒 アルコール 飲酒">
+                <div class="faq-question">
+                    <div>
+                        <span class="category-badge">日常生活</span><br>
+                        Q. お酒は飲めますか？
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <p>適量であれば問題ありません。ただし、過度の飲酒は不整脈を誘発する可能性があるため、節度を守ってください。</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="日常" data-keywords="タバコ 喫煙 禁煙">
+                <div class="faq-question">
+                    <div>
+                        <span class="category-badge">日常生活</span><br>
+                        Q. タバコは吸えますか？
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <p>ペースメーカ自体には影響ありませんが、心臓病の悪化につながるため禁煙を強くお勧めします。</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="家電" data-keywords="電気毛布 ホットカーペット">
+                <div class="faq-question">
+                    <div>
+                        <span class="category-badge">家電・機器</span><br>
+                        Q. 電気毛布やホットカーペットは使えますか？
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <p>問題なく使えます。通常の使用方法であれば影響はありません。</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="家電" data-keywords="テレビ リモコン 家電">
+                <div class="faq-question">
+                    <div>
+                        <span class="category-badge">家電・機器</span><br>
+                        Q. テレビやリモコンは使えますか？
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <p>全く問題ありません。普通に使えます。</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="検診" data-keywords="電池 バッテリー 交換 寿命">
+                <div class="faq-question">
+                    <div>
+                        <span class="category-badge">検診・手帳</span><br>
+                        Q. ペースメーカの電池はどのくらいもちますか？
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <p>通常7〜10年程度です。定期検診で電池残量を確認し、交換時期が近づいたら計画的に交換手術を行います。</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="術後" data-keywords="腕 動かす リハビリ">
+                <div class="faq-question">
+                    <div>
+                        <span class="category-badge">術後すぐ</span><br>
+                        Q. 植込み側の腕はどの程度動かしていいですか？
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <p>術後3ヶ月間は肩より高く上げる動作を控えてください。日常生活動作（食事、着替え等）は問題ありません。</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="日常" data-keywords="仕事 職場 復帰">
+                <div class="faq-question">
+                    <div>
+                        <span class="category-badge">日常生活</span><br>
+                        Q. いつから仕事に復帰できますか？
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <p>デスクワークなら1〜2週間後、体を使う仕事は1ヶ月後を目安に主治医と相談してください。高圧電流を扱う職場は特別な配慮が必要です。</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="運動" data-keywords="ジム 筋トレ トレーニング">
+                <div class="faq-question">
+                    <div>
+                        <span class="category-badge">運動・旅行</span><br>
+                        Q. ジムでの筋力トレーニングはできますか？
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <p>軽い運動は可能ですが、重いウェイトトレーニングや胸部に強い衝撃を与える運動は避けてください。主治医に相談の上、適切な運動強度を決めましょう。</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="家電" data-keywords="掃除機 家事">
+                <div class="faq-question">
+                    <div>
+                        <span class="category-badge">家電・機器</span><br>
+                        Q. 掃除機は使えますか？
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <p>問題なく使えます。普通に家事をしていただいて大丈夫です。</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="日常" data-keywords="睡眠 寝る 姿勢">
+                <div class="faq-question">
+                    <div>
+                        <span class="category-badge">日常生活</span><br>
+                        Q. 寝る時の姿勢に制限はありますか？
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <p>特に制限はありません。楽な姿勢で寝てください。ただし、術後しばらくは植込み側を下にすると違和感があるかもしれません。</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="検診" data-keywords="CT 検査 レントゲン">
+                <div class="faq-question">
+                    <div>
+                        <span class="category-badge">検診・手帳</span><br>
+                        Q. CTやレントゲン検査は受けられますか？
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <p>受けられます。ペースメーカ装着を医師や技師に伝えてください。通常の検査には影響ありません。</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="日常" data-keywords="セキュリティゲート 万引き防止 店">
+                <div class="faq-question">
+                    <div>
+                        <span class="category-badge">日常生活</span><br>
+                        Q. お店のセキュリティゲートは通れますか？
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <p>立ち止まらず普通に通過すれば問題ありません。ゲートの前で長時間立ち止まることは避けてください。</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="運動" data-keywords="登山 山 ハイキング">
+                <div class="faq-question">
+                    <div>
+                        <span class="category-badge">運動・旅行</span><br>
+                        Q. 登山はできますか？
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <p>軽いハイキング程度なら可能です。激しい登山は心臓に負担がかかるため、主治医に相談してください。高所での体調変化にも注意が必要です。</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="家電" data-keywords="ドライヤー ヘアドライヤー">
+                <div class="faq-question">
+                    <div>
+                        <span class="category-badge">家電・機器</span><br>
+                        Q. ドライヤーは使えますか？
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <p>問題なく使えます。普通に使用していただいて大丈夫です。</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="日常" data-keywords="性生活 夫婦生活">
+                <div class="faq-question">
+                    <div>
+                        <span class="category-badge">日常生活</span><br>
+                        Q. 性生活は可能ですか？
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <p>体調が安定していれば問題ありません。傷が治癒する術後2〜3週間後から、無理のない範囲で再開できます。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 検索結果なし -->
+        <div class="no-results" id="noResults">
+            検索結果が見つかりませんでした。<br>
+            別のキーワードで試してください。
+        </div>
+    </div>
+
+    <script>
+        // DOM要素取得
+        const searchInput = document.getElementById('searchInput');
+        const faqList = document.getElementById('faqList');
+        const faqItems = document.querySelectorAll('.faq-item');
+        const categoryTabs = document.querySelectorAll('.category-tab');
+        const noResults = document.getElementById('noResults');
+
+        let currentCategory = 'all';
+
+        // FAQ項目クリックで開閉
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', function() {
+                this.classList.toggle('active');
+                const answer = this.nextElementSibling;
+                answer.classList.toggle('show');
+            });
+        });
+
+        // カテゴリタブクリック
+        categoryTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                // アクティブ状態切り替え
+                categoryTabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+
+                currentCategory = this.dataset.category;
+                filterFAQs();
+            });
+        });
+
+        // 検索入力
+        searchInput.addEventListener('input', function() {
+            filterFAQs();
+        });
+
+        // FAQ絞り込み関数
+        function filterFAQs() {
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            let visibleCount = 0;
+
+            faqItems.forEach(item => {
+                const category = item.dataset.category;
+                const keywords = item.dataset.keywords.toLowerCase();
+                const questionText = item.querySelector('.faq-question').textContent.toLowerCase();
+                const answerText = item.querySelector('.faq-answer').textContent.toLowerCase();
+
+                // カテゴリフィルタ
+                const categoryMatch = currentCategory === 'all' || category === currentCategory;
+
+                // 検索フィルタ
+                const searchMatch = searchTerm === '' ||
+                                   keywords.includes(searchTerm) ||
+                                   questionText.includes(searchTerm) ||
+                                   answerText.includes(searchTerm);
+
+                if (categoryMatch && searchMatch) {
+                    item.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+
+            // 検索結果なしメッセージ
+            if (visibleCount === 0) {
+                noResults.style.display = 'block';
+            } else {
+                noResults.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

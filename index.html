@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>りんくう総合医療センター ペースメーカ患者さん向けサイト</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            line-height: 1.8;
+            color: #333;
+            font-size: 18px;
+        }
+
+        /* ヘッダー */
+        header {
+            background-color: #2C5F8D;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 32px;
+            margin-bottom: 0.5rem;
+        }
+
+        /* メインビジュアル */
+        .hero {
+            background: linear-gradient(135deg, #2C5F8D 0%, #4A7BA7 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 28px;
+            margin-bottom: 1rem;
+        }
+
+        .hero-image {
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 3rem;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* 重要リンク（大ボタン） */
+        .important-links {
+            max-width: 800px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .big-button {
+            display: block;
+            width: 100%;
+            min-height: 80px;
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .big-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+
+        .emergency-button {
+            background-color: #E85D4D;
+            color: white;
+        }
+
+        .faq-button {
+            background-color: #FFA726;
+            color: white;
+        }
+
+        /* カテゴリ別ナビゲーション */
+        .category-nav {
+            background-color: #f8f9fa;
+            padding: 3rem 2rem;
+        }
+
+        .category-nav h3 {
+            text-align: center;
+            font-size: 24px;
+            margin-bottom: 2rem;
+            color: #2C5F8D;
+        }
+
+        .category-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .category-card {
+            background: white;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+            text-decoration: none;
+            color: #333;
+            transition: transform 0.2s;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .category-icon {
+            font-size: 48px;
+            margin-bottom: 1rem;
+        }
+
+        .category-card h4 {
+            font-size: 20px;
+            color: #2C5F8D;
+        }
+
+        /* お知らせ欄 */
+        .news-section {
+            max-width: 800px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .news-section h3 {
+            font-size: 24px;
+            margin-bottom: 1.5rem;
+            color: #2C5F8D;
+            border-left: 5px solid #2C5F8D;
+            padding-left: 1rem;
+        }
+
+        .news-item {
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+
+        .news-date {
+            color: #666;
+            font-size: 16px;
+            margin-right: 1rem;
+        }
+
+        /* フッター */
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-section {
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            font-size: 20px;
+            margin-bottom: 1rem;
+            color: #FFA726;
+        }
+
+        .footer-section p {
+            margin-bottom: 0.5rem;
+            line-height: 1.8;
+        }
+
+        /* レスポンシブ */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 24px;
+            }
+
+            .hero h2 {
+                font-size: 22px;
+            }
+
+            .big-button {
+                font-size: 20px;
+                min-height: 70px;
+            }
+
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+
+            body {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ヘッダー -->
+    <header>
+        <h1>りんくう総合医療センター ペースメーカ患者さん向けサイト</h1>
+        <!-- 病院ロゴがあればここに配置 -->
+    </header>
+
+    <!-- メインビジュアル -->
+    <section class="hero">
+        <h2>ペースメーカと共に安心の毎日を</h2>
+        <div class="hero-image">
+            <img src="pic/Generated Image October 05, 2025 - 12_29PM (1).png" alt="ペースメーカと心臓のイメージ" style="max-width: 100%; height: auto; border-radius: 8px;">
+        </div>
+    </section>
+
+    <!-- 重要リンク（大ボタン） -->
+    <section class="important-links">
+        <a href="emergency.html" class="big-button emergency-button">
+            🚨 困った時はこちら
+        </a>
+        <a href="faq.html" class="big-button faq-button">
+            ❓ よくある質問
+        </a>
+    </section>
+
+    <!-- カテゴリ別ナビゲーション -->
+    <section class="category-nav">
+        <h3>このサイトを訪れれば全てが解決する - 患者の安心の拠り所</h3>
+        <div class="category-grid">
+            <a href="basics.html" class="category-card">
+                <div class="category-icon">📚</div>
+                <h4>基礎知識</h4>
+            </a>
+            <a href="daily-life.html" class="category-card">
+                <div class="category-icon">🏡</div>
+                <h4>日常生活ガイド</h4>
+            </a>
+            <a href="checkup.html" class="category-card">
+                <div class="category-icon">🏥</div>
+                <h4>定期検診・手帳</h4>
+            </a>
+            <a href="videos.html" class="category-card">
+                <div class="category-icon">🎥</div>
+                <h4>解説動画</h4>
+            </a>
+            <a href="downloads.html" class="category-card">
+                <div class="category-icon">📥</div>
+                <h4>ダウンロード資料</h4>
+            </a>
+            <a href="contact.html" class="category-card">
+                <div class="category-icon">📩</div>
+                <h4>お問い合わせ</h4>
+            </a>
+        </div>
+    </section>
+
+    <!-- お知らせ欄 -->
+    <section class="news-section">
+        <h3>お知らせ</h3>
+        <div class="news-item">
+            <span class="news-date">2025-10-05</span>
+            <span>サイトを公開しました。ペースメーカについての情報をご覧いただけます。</span>
+        </div>
+        <div class="news-item">
+            <span class="news-date">2025-XX-XX</span>
+            <span>検診日変更のお知らせなどをここに表示します。</span>
+        </div>
+    </section>
+
+    <!-- フッター -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>連絡先</h4>
+                <p>📞 平日（月〜金）9:00-17:00<br>
+                   循環器内科外来: XXX-XXXX-XXXX</p>
+                <p>📞 夜間・休日・緊急時<br>
+                   救急外来: XXX-XXXX-XXXX</p>
+            </div>
+            <div class="footer-section">
+                <h4>病院情報</h4>
+                <p>りんくう総合医療センター 循環器内科<br>
+                   〒XXX-XXXX 住所</p>
+            </div>
+            <div class="footer-section">
+                <p>&copy; 2025 りんくう総合医療センター. All rights reserved.</p>
+                <p><a href="privacy.html" style="color: #FFA726;">プライバシーポリシー</a></p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

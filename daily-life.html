@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日常生活ガイド - りんくう総合医療センター</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            line-height: 1.8;
+            color: #333;
+            font-size: 18px;
+        }
+
+        header {
+            background-color: #2C5F8D;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 28px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin: 1rem 2rem;
+            color: #2C5F8D;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .tab-button {
+            padding: 1rem 1.5rem;
+            background-color: #f8f9fa;
+            border: none;
+            border-radius: 5px 5px 0 0;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            color: #666;
+            transition: all 0.3s;
+        }
+
+        .tab-button.active {
+            background-color: #2C5F8D;
+            color: white;
+        }
+
+        .tab-button:hover {
+            background-color: #4A7BA7;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            background-color: white;
+            padding: 2rem;
+            border: 2px solid #2C5F8D;
+            border-radius: 0 5px 5px 5px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .activity-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .activity-card {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #4CAF50;
+        }
+
+        .activity-card.caution {
+            border-left-color: #FFA726;
+        }
+
+        .activity-card.prohibited {
+            border-left-color: #E85D4D;
+        }
+
+        .activity-card h3 {
+            color: #2C5F8D;
+            font-size: 20px;
+            margin-bottom: 0.8rem;
+        }
+
+        .activity-card .icon {
+            font-size: 32px;
+            margin-bottom: 0.5rem;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .status-ok {
+            background-color: #E8F5E9;
+            color: #2E7D32;
+        }
+
+        .status-caution {
+            background-color: #FFF3E0;
+            color: #F57C00;
+        }
+
+        .status-no {
+            background-color: #FFEBEE;
+            color: #C62828;
+        }
+
+        .section {
+            margin: 3rem 0;
+        }
+
+        .section h2 {
+            color: #2C5F8D;
+            font-size: 24px;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #2C5F8D;
+            padding-bottom: 0.5rem;
+        }
+
+        .tip-box {
+            background-color: #E3F2FD;
+            border-left: 5px solid #2196F3;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 5px;
+        }
+
+        .tip-box strong {
+            color: #1976D2;
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 2rem;
+            margin-top: 4rem;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 22px;
+            }
+
+            .tab-button {
+                font-size: 16px;
+                padding: 0.8rem 1rem;
+            }
+
+            .activity-grid {
+                grid-template-columns: 1fr;
+            }
+
+            body {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🏡 日常生活ガイド</h1>
+    </header>
+
+    <a href="index.html" class="back-link">← トップページに戻る</a>
+
+    <div class="container">
+        <!-- タブナビゲーション -->
+        <div class="tabs">
+            <button class="tab-button active" onclick="showTab('home')">家庭生活</button>
+            <button class="tab-button" onclick="showTab('electronics')">家電・機器</button>
+            <button class="tab-button" onclick="showTab('sports')">運動・スポーツ</button>
+            <button class="tab-button" onclick="showTab('travel')">旅行・外出</button>
+            <button class="tab-button" onclick="showTab('work')">仕事・その他</button>
+        </div>
+
+        <!-- 家庭生活タブ -->
+        <div id="home" class="tab-content active">
+            <h2>家庭生活</h2>
+
+            <div class="activity-grid">
+                <div class="activity-card">
+                    <div class="icon">🛁</div>
+                    <span class="status-badge status-ok">OK</span>
+                    <h3>入浴・シャワー</h3>
+                    <p>退院翌日から通常通り入浴できます。傷口も石鹸で優しく洗ってください。</p>
+                </div>
+
+                <div class="activity-card">
+                    <div class="icon">🚗</div>
+                    <span class="status-badge status-ok">OK</span>
+                    <h3>車の運転</h3>
+                    <p>体調が安定していれば1週間後から可能です。主治医に確認してください。</p>
+                </div>
+
+                <div class="activity-card">
+                    <div class="icon">🍺</div>
+                    <span class="status-badge status-ok">OK</span>
+                    <h3>飲酒</h3>
+                    <p>適量であれば問題ありません。主治医の指示に従ってください。</p>
+                </div>
+
+                <div class="activity-card">
+                    <div class="icon">💑</div>
+                    <span class="status-badge status-ok">OK</span>
+                    <h3>性生活</h3>
+                    <p>体調が回復すれば問題ありません。無理のない範囲で。</p>
+                </div>
+
+                <div class="activity-card">
+                    <div class="icon">😴</div>
+                    <span class="status-badge status-ok">OK</span>
+                    <h3>睡眠</h3>
+                    <p>どんな姿勢で寝ても大丈夫です。好きな向きで寝てください。</p>
+                </div>
+
+                <div class="activity-card caution">
+                    <div class="icon">🚬</div>
+                    <span class="status-badge status-caution">注意</span>
+                    <h3>喫煙</h3>
+                    <p>ペースメーカには影響ありませんが、心臓のために禁煙をお勧めします。</p>
+                </div>
+            </div>
+
+            <div class="tip-box">
+                <strong>💡 ワンポイントアドバイス：</strong> 日常生活はほぼ制限なく送れます。ただし、術後2ヶ月程度は激しい運動や重いものを持つことは控えましょう。
+            </div>
+        </div>
+
+        <!-- 家電・機器タブ -->
+        <div id="electronics" class="tab-content">
+            <h2>家電・電子機器</h2>
+
+            <div class="activity-grid">
+                <div class="activity-card">
+                    <div class="icon">📱</div>
+                    <span class="status-badge status-ok">OK</span>
+                    <h3>携帯電話・スマホ</h3>
+                    <p>問題なく使えます。15cm以上離すことを推奨。どちらの耳でも通話OKです。</p>
+                </div>
+
+                <div class="activity-card">
+                    <div class="icon">💻</div>
+                    <span class="status-badge status-ok">OK</span>
+                    <h3>パソコン</h3>
+                    <p>全く問題ありません。普通に使えます。</p>
+                </div>
+
+                <div class="activity-card">
+                    <div class="icon">📺</div>
+                    <span class="status-badge status-ok">OK</span>
+                    <h3>テレビ</h3>
+                    <p>問題ありません。通常通り視聴できます。</p>
+                </div>
+
+                <div class="activity-card">
+                    <div class="icon">🔥</div>
+                    <span class="status-badge status-ok">OK</span>
+                    <h3>電子レンジ</h3>
+                    <p>通常通り使えます。前で待っていても問題ありません。</p>
+                </div>
+
+                <div class="activity-card caution">
+                    <div class="icon">🍳</div>
+                    <span class="status-badge status-caution">注意</span>
+                    <h3>IHクッキングヒーター</h3>
+                    <p>使えますが、調理中は胸を近づけすぎないように。普通に立って使う分には問題ありません。</p>
+                </div>
+
+                <div class="activity-card">
+                    <div class="icon">🪒</div>
+                    <span class="status-badge status-ok">OK</span>
+                    <h3>電気シェーバー</h3>
+                    <p>使えます。問題ありません。</p>
+                </div>
+
+                <div class="activity-card">
+                    <div class="icon">💨</div>
+                    <span class="status-badge status-ok">OK</span>
+                    <h3>ドライヤー</h3>
+                    <p>使えます。問題ありません。</p>
+                </div>
+
+                <div class="activity-card">
+                    <div class="icon">🔌</div>
+                    <span class="status-badge status-ok">OK</span>
+                    <h3>電気毛布</h3>
+                    <p>使えます。問題ありません。</p>
+                </div>
+
+                <div class="activity-card caution">
+                    <div class="icon">🧲</div>
+                    <span class="status-badge status-caution">注意</span>
+                    <h3>磁気ネックレス</h3>
+                    <p>胸元に近づけないように。手で持つのは問題ありません。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 運動・スポーツタブ -->
+        <div id="sports" class="tab-content">
+            <h2>運動・スポーツ</h2>
+
+            <div class="activity-grid">
+                <div class="activity-card">
+                    <div class="icon">🚶</div>
+                    <span class="status-badge status-ok">OK</span>
+                    <h3>散歩・ウォーキング</h3>
+                    <p>退院翌日から軽い散歩は可能。無理のない範囲で徐々に増やしてください。</p>
+                </div>
+
+                <div class="activity-card">
+                    <div class="icon">🏃</div>
+                    <span class="status-badge status-ok">OK</span>
+                    <h3>ジョギング</h3>
+                    <p>術後2ヶ月以降、体調が良ければ可能です。</p>
+                </div>
+
+                <div class="activity-card">
+                    <div class="icon">🏊</div>
+                    <span class="status-badge status-ok">OK</span>
+                    <h3>水泳</h3>
+                    <p>術後2ヶ月以降、主治医の許可があれば可能です。</p>
+                </div>
+
+                <div class="activity-card">
+                    <div class="icon">⛳</div>
+                    <span class="status-badge status-ok">OK</span>
+                    <h3>ゴルフ</h3>
+                    <p>術後3ヶ月以降、主治医の許可があれば可能です。</p>
+                </div>
+
+                <div class="activity-card">
+                    <div class="icon">🎾</div>
+                    <span class="status-badge status-ok">OK</span>
+                    <h3>テニス</h3>
+                    <p>術後3ヶ月以降、主治医の許可があれば可能です。</p>
+                </div>
+
+                <div class="activity-card">
+                    <div class="icon">🚴</div>
+                    <span class="status-badge status-ok">OK</span>
+                    <h3>サイクリング</h3>
+                    <p>術後2ヶ月以降、体調が良ければ可能です。</p>
+                </div>
+
+                <div class="activity-card caution">
+                    <div class="icon">🏋️</div>
+                    <span class="status-badge status-caution">注意</span>
+                    <h3>ウェイトトレーニング</h3>
+                    <p>術後3ヶ月以降、軽めの負荷から。主治医に相談してください。</p>
+                </div>
+
+                <div class="activity-card prohibited">
+                    <div class="icon">🥊</div>
+                    <span class="status-badge status-no">禁止</span>
+                    <h3>格闘技・コンタクトスポーツ</h3>
+                    <p>胸部への衝撃があるスポーツは避けてください。</p>
+                </div>
+            </div>
+
+            <div class="tip-box">
+                <strong>💡 運動のポイント：</strong> 術後の運動再開は段階的に。息切れや動悸がひどい場合は無理せず休憩してください。
+            </div>
+        </div>
+
+        <!-- 旅行・外出タブ -->
+        <div id="travel" class="tab-content">
+            <h2>旅行・外出</h2>
+
+            <div class="activity-grid">
+                <div class="activity-card">
+                    <div class="icon">✈️</div>
+                    <span class="status-badge status-ok">OK</span>
+                    <h3>飛行機</h3>
+                    <p>搭乗可能です。保安検査場でペースメーカ手帳を提示してください。</p>
+                </div>
+
+                <div class="activity-card">
+                    <div class="icon">🚄</div>
+                    <span class="status-badge status-ok">OK</span>
+                    <h3>新幹線・電車</h3>
+                    <p>問題ありません。普通に利用できます。</p>
+                </div>
+
+                <div class="activity-card">
+                    <div class="icon">🛳️</div>
+                    <span class="status-badge status-ok">OK</span>
+                    <h3>船・クルーズ</h3>
+                    <p>可能です。念のためペースメーカ手帳を携帯してください。</p>
+                </div>
+
+                <div class="activity-card">
+                    <div class="icon">♨️</div>
+                    <span class="status-badge status-ok">OK</span>
+                    <h3>温泉・サウナ</h3>
+                    <p>入れます。問題ありません。</p>
+                </div>
+
+                <div class="activity-card">
+                    <div class="icon">⛰️</div>
+                    <span class="status-badge status-caution">注意</span>
+                    <h3>登山</h3>
+                    <p>軽い登山は可能ですが、高山では酸素濃度が低いため注意。主治医に相談してください。</p>
+                </div>
+
+                <div class="activity-card">
+                    <div class="icon">🏥</div>
+                    <span class="status-badge status-caution">注意</span>
+                    <h3>海外旅行</h3>
+                    <p>可能ですが、ペースメーカ手帳（英文記載あり）を必ず携帯。万が一に備えて旅行保険加入を推奨。</p>
+                </div>
+            </div>
+
+            <div class="tip-box">
+                <strong>🎒 旅行時の持ち物：</strong>
+                <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                    <li>ペースメーカ手帳（必須）</li>
+                    <li>保険証</li>
+                    <li>お薬手帳・常用薬</li>
+                    <li>かかりつけ病院の連絡先メモ</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 仕事・その他タブ -->
+        <div id="work" class="tab-content">
+            <h2>仕事・その他</h2>
+
+            <div class="section">
+                <h2>仕事復帰</h2>
+
+                <div class="activity-grid">
+                    <div class="activity-card">
+                        <div class="icon">💼</div>
+                        <span class="status-badge status-ok">OK</span>
+                        <h3>デスクワーク</h3>
+                        <p>1〜2週間後から可能。体調に合わせて徐々に復帰してください。</p>
+                    </div>
+
+                    <div class="activity-card caution">
+                        <div class="icon">🏗️</div>
+                        <span class="status-badge status-caution">注意</span>
+                        <h3>力仕事</h3>
+                        <p>2〜3ヶ月後が目安。主治医と相談してください。</p>
+                    </div>
+
+                    <div class="activity-card prohibited">
+                        <div class="icon">⚡</div>
+                        <span class="status-badge status-no">禁止</span>
+                        <h3>電気溶接・強電流機器</h3>
+                        <p>電気溶接機や強い電流を扱う仕事は避けてください。</p>
+                    </div>
+
+                    <div class="activity-card caution">
+                        <div class="icon">📡</div>
+                        <span class="status-badge status-caution">注意</span>
+                        <h3>強磁場環境</h3>
+                        <p>MRI室、変電所など強い磁場のある場所では注意が必要です。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>医療・検査</h2>
+
+                <div class="activity-grid">
+                    <div class="activity-card">
+                        <div class="icon">🏥</div>
+                        <span class="status-badge status-ok">OK</span>
+                        <h3>MRI検査</h3>
+                        <p>MRI対応型ペースメーカなら受けられます。事前に循環器内科で確認してください。</p>
+                    </div>
+
+                    <div class="activity-card">
+                        <div class="icon">📋</div>
+                        <span class="status-badge status-ok">OK</span>
+                        <h3>CT・レントゲン</h3>
+                        <p>問題ありません。通常通り検査できます。</p>
+                    </div>
+
+                    <div class="activity-card caution">
+                        <div class="icon">⚕️</div>
+                        <span class="status-badge status-caution">注意</span>
+                        <h3>手術・処置</h3>
+                        <p>電気メスを使う手術の際は、必ずペースメーカ装着を医師に伝えてください。</p>
+                    </div>
+
+                    <div class="activity-card caution">
+                        <div class="icon">🦷</div>
+                        <span class="status-badge status-caution">注意</span>
+                        <h3>歯科治療</h3>
+                        <p>超音波スケーラーは使用可能ですが、念のため歯科医にペースメーカ装着を伝えてください。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tip-box">
+                <strong>⚠️ 重要：</strong> どんな医療機関を受診する際も、必ず最初にペースメーカを装着していることを伝えてください。ペースメーカ手帳を提示するとスムーズです。
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 りんくう総合医療センター. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function showTab(tabName) {
+            // すべてのタブコンテンツを非表示
+            const contents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < contents.length; i++) {
+                contents[i].classList.remove('active');
+            }
+
+            // すべてのタブボタンを非アクティブ
+            const buttons = document.getElementsByClassName('tab-button');
+            for (let i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove('active');
+            }
+
+            // 選択されたタブのみ表示
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
